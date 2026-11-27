@@ -15,12 +15,13 @@ interface ColorOption {
   styleUrl: './featured.component.css',
 })
 export class FeaturedComponent implements OnInit, OnDestroy {
-  product = PRODUCTS[0];
+  product = PRODUCTS.find((p) => p.id === 'iphone-18-pro-max') ?? PRODUCTS[0];
 
   colors: ColorOption[] = [
-    { id: 'laranja', label: 'Laranja-cósmico', swatch: '#d97a30', image: 'assets/iphones/iphone-17-pro-max-laranja-cosmico.webp' },
-    { id: 'azul', label: 'Azul-intenso', swatch: '#33415f', image: 'assets/iphones/iphone-17-pro-max-azul-intenso.webp' },
-    { id: 'prata', label: 'Prateado', swatch: '#c7cbd1', image: 'assets/iphones/iphone-17-pro-max-prata.webp' },
+    { id: 'preto', label: 'Preto', swatch: '#1d1d1f', image: 'assets/iphones/iphone-18-pro-max-preto.webp' },
+    { id: 'prateado', label: 'Prateado', swatch: '#d9dadd', image: 'assets/iphones/iphone-18-pro-max-prateado.webp' },
+    { id: 'glacial', label: 'Glacial', swatch: '#a8c0da', image: 'assets/iphones/iphone-18-pro-max-glacial.webp' },
+    { id: 'bordo', label: 'Bordô', swatch: '#5b2230', image: 'assets/iphones/iphone-18-pro-max-bordo.webp' },
   ];
 
   selectedColor = signal(this.colors[0]);
